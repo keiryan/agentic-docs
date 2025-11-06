@@ -1,32 +1,45 @@
-# agentic-docs
+# Agentic Docs — Node Edition
 
-This project orchestrates a documentation workflow with writing and QA review
-agents. The orchestrator persists its progress which can be surfaced through a
-CLI or a web dashboard.
+This repository hosts a Node.js + Next.js implementation of the Agentic Docs workflow dashboard. It exposes a fast, Vercel-friendly front end alongside reusable libraries for orchestrating documentation agents in JavaScript.
 
-## Running the workflow dashboard
+## What's inside
+
+- **Next.js 14 application** with an immersive dashboard that visualizes question status, QA feedback, and the reconciliation timeline.
+- **TypeScript agent utilities** that score drafts for subjective language, ensure FAQ/example coverage, and produce aggregated summaries.
+- **CLI reporter** (`npm run status`) for terminal-friendly progress checks sharing the same data model as the UI.
+- **File-based data store** under `data/` to keep project plans and review trails portable between local and hosted environments.
+
+## Getting started
 
 1. Install dependencies:
 
    ```bash
-   pip install -r requirements.txt
+   npm install
    ```
 
-2. Run the orchestrator workflow (not included in this example) so that it
-   writes `data/orchestrator_state.json`.
-
-3. Start the FastAPI server locally:
+2. Run the development server:
 
    ```bash
-   uvicorn src.web.app:app --reload
+   npm run dev
    ```
 
-4. Visit `http://127.0.0.1:8000` to view the dashboard. The JSON API is
-   available at `/api/status`.
+   Open http://localhost:3000 to explore the dashboard.
 
-## Deploying to Vercel
+3. Inspect progress from the CLI:
 
-The repository includes a `vercel.json` configuration and a Python entrypoint in
-`api/index.py`. After pushing the repository, run `vercel deploy` to publish the
-dashboard. Vercel will install dependencies from `requirements.txt` and serve
-the FastAPI app.
+   ```bash
+   npm run status
+   ```
+
+## Deployment
+
+The project is ready for Vercel out of the box—just import the repository and deploy. All logic executes in Node, and the filesystem-based data store is compatible with Vercel's build/edge runtimes (for dynamic data you can swap in a database or KV store).
+
+## Data contracts
+
+Data lives in two JSON files to keep environments in sync:
+
+- `data/project-plan.json` — current project plan with per-question requirements, drafts, and review metadata.
+- `data/review/timeline.json` — chronological decision trail emitted by the reconciliation loop.
+
+The server, API route, and CLI load these files via shared utilities, ensuring that UI and automation stay consistent.

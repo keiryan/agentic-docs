@@ -1,0 +1,84 @@
+{
+  "projectName": "Agentic Docs QA Pipeline",
+  "updatedAt": "2024-05-22T15:30:00.000Z",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "How does the orchestrator coordinate writing and QA agents?",
+      "owner": "Sofia",
+      "requirement": {
+        "id": "req1",
+        "label": "Workflow overview",
+        "requiresExample": true,
+        "requiresFaq": true,
+        "notes": "Highlight reconciliation loops."
+      },
+      "draft": {
+        "body": "The orchestrator provides a seamless overview that simply guides drafts between writing and QA.",
+        "examples": [],
+        "faqs": [
+          "How many review passes occur?"
+        ]
+      },
+      "review": {
+        "status": "needs_revision",
+        "reviewer": "ExampleFAQAgent",
+        "updatedAt": "2024-05-21T09:30:00.000Z",
+        "comments": "Needs at least one concrete example and remove subjective phrasing."
+      },
+      "clarification": "What metrics should the example include?"
+    },
+    {
+      "id": "q2",
+      "prompt": "What subjective language does the QA agent flag?",
+      "owner": "Mika",
+      "requirement": {
+        "id": "req2",
+        "label": "Policy enforcement",
+        "requiresExample": true,
+        "requiresFaq": false,
+        "notes": "Show the regex-driven checks."
+      },
+      "draft": {
+        "body": "The QA agent spots words like magical or effortless and returns actionable revisions.",
+        "examples": [
+          "Flag 'magical walkthrough' as subjective"
+        ],
+        "faqs": []
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "ExampleFAQAgent",
+        "updatedAt": "2024-05-22T08:00:00.000Z",
+        "comments": "Approved after example was added."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "How is progress exposed to stakeholders?",
+      "owner": "Noah",
+      "requirement": {
+        "id": "req3",
+        "label": "Status reporting",
+        "requiresExample": false,
+        "requiresFaq": true,
+        "notes": "Mention CLI and dashboard."
+      },
+      "draft": {
+        "body": "Progress is surfaced via CLI status checks and the dashboard view.",
+        "examples": [
+          "Running `npm run status` shows the aggregate counts"
+        ],
+        "faqs": [
+          "Can the dashboard be hosted on Vercel?"
+        ]
+      },
+      "review": {
+        "status": "in_progress",
+        "reviewer": "LeadWriter",
+        "updatedAt": "2024-05-22T12:45:00.000Z",
+        "comments": "Waiting for stakeholder approval."
+      }
+    }
+  ]
+}

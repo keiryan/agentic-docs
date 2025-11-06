@@ -1,9 +1,6 @@
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.pytest_cache/
-.env
-.venv/
-data/orchestrator_state.json
-data/review/
+node_modules/
+.next/
+out/
+.env*
+.vercel/
+*.log

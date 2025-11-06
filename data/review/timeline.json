@@ -1,0 +1,26 @@
+[
+  {
+    "id": "t1",
+    "questionId": "q1",
+    "status": "needs_revision",
+    "actor": "ExampleFAQAgent",
+    "message": "Flagged subjective wording and missing example for q1",
+    "timestamp": "2024-05-21T09:30:00.000Z"
+  },
+  {
+    "id": "t2",
+    "questionId": "q2",
+    "status": "approved",
+    "actor": "ExampleFAQAgent",
+    "message": "Approved revisions after example was added",
+    "timestamp": "2024-05-22T08:00:00.000Z"
+  },
+  {
+    "id": "t3",
+    "questionId": "q3",
+    "status": "in_progress",
+    "actor": "LeadWriter",
+    "message": "Awaiting stakeholder input before final approval",
+    "timestamp": "2024-05-22T12:45:00.000Z"
+  }
+]
